@@ -1,0 +1,79 @@
+@keyframes floatBlob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -34px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 24px 60px rgba(79, 140, 255, 0.32);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 28px 72px rgba(0, 229, 255, 0.24);
+  }
+}
+
+@keyframes caretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.blob-primary {
+  animation: floatBlob 18s ease-in-out infinite;
+}
+
+.blob-secondary {
+  animation: floatBlob 22s ease-in-out infinite reverse;
+}
+
+.blob-accent {
+  animation: floatBlob 24s ease-in-out infinite;
+}
+
+.profile-core {
+  animation: orbitPulse 4.8s ease-in-out infinite;
+}
+
+.typing-caret {
+  animation: caretBlink 900ms steps(2, start) infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
